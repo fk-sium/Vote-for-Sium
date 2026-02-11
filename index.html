@@ -13,14 +13,13 @@
         color: #222;
     }
 
-    /* Header */
     header {
         background: #0b3d91;
         color: white;
         padding: 15px 20px;
         display: flex;
-        align-items: center;
         justify-content: space-between;
+        align-items: center;
     }
 
     header h1 {
@@ -28,11 +27,6 @@
         font-size: 20px;
     }
 
-    .seal {
-        font-size: 28px;
-    }
-
-    /* Main container */
     .container {
         max-width: 900px;
         margin: 30px auto;
@@ -47,7 +41,6 @@
         border-radius: 6px;
     }
 
-    /* Ballot section */
     .ballot {
         background: white;
         padding: 20px;
@@ -61,7 +54,7 @@
         justify-content: space-between;
         border: 1px solid #ddd;
         padding: 15px;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
         border-radius: 8px;
         background: #fafafa;
     }
@@ -73,7 +66,7 @@
     }
 
     .logo {
-        height: 60px;
+        height: 70px;
     }
 
     button {
@@ -98,19 +91,12 @@
         display: none;
     }
 
-    /* Leaderboard */
     .leaderboard {
         margin-top: 30px;
         background: white;
         padding: 20px;
         border-radius: 10px;
         box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-    }
-
-    .leaderboard ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
     }
 
     .leaderboard li {
@@ -132,7 +118,7 @@
 
 <header>
     <h1>Election Commission</h1>
-    <div class="seal">🗳️</div>
+    <div>🗳️</div>
 </header>
 
 <div class="container">
@@ -150,26 +136,49 @@
         <!-- Candidate: Sium -->
         <div class="candidate">
             <div class="candidate-info">
-                <svg class="logo" viewBox="0 0 200 100">
-                    <rect x="20" y="50" width="90" height="30" fill="#1976d2"/>
-                    <rect x="110" y="60" width="40" height="20" fill="#1976d2"/>
-                    <circle cx="50" cy="85" r="8"/>
-                    <circle cx="120" cy="85" r="8"/>
 
-                    <line x1="100" y1="20" x2="100" y2="50" stroke="gold" stroke-width="4"/>
-                    <line x1="70" y1="20" x2="130" y2="20" stroke="gold" stroke-width="4"/>
-                    <circle cx="70" cy="30" r="8" fill="gold"/>
-                    <circle cx="130" cy="30" r="8" fill="gold"/>
+                <!-- Dhapotra Emblem -->
+                <svg class="logo" viewBox="0 0 300 300">
 
-                    <line x1="160" y1="20" x2="160" y2="80" stroke="green" stroke-width="3"/>
-                    <circle cx="160" cy="30" r="4" fill="green"/>
-                    <circle cx="160" cy="40" r="4" fill="green"/>
-                    <circle cx="160" cy="50" r="4" fill="green"/>
-                    <circle cx="160" cy="60" r="4" fill="green"/>
+                    <circle cx="150" cy="150" r="140" fill="white" stroke="black" stroke-width="8"/>
+
+                    <!-- Scale -->
+                    <rect x="140" y="60" width="20" height="110" fill="black"/>
+                    <rect x="90" y="60" width="120" height="12" fill="black"/>
+                    <line x1="110" y1="72" x2="110" y2="110" stroke="black" stroke-width="5"/>
+                    <line x1="190" y1="72" x2="190" y2="110" stroke="black" stroke-width="5"/>
+                    <ellipse cx="110" cy="125" rx="25" ry="10" fill="black"/>
+                    <ellipse cx="190" cy="125" rx="25" ry="10" fill="black"/>
+
+                    <!-- Truck -->
+                    <rect x="60" y="170" width="120" height="50" fill="black"/>
+                    <rect x="180" y="185" width="60" height="35" fill="black"/>
+                    <circle cx="95" cy="230" r="15" fill="black"/>
+                    <circle cx="200" cy="230" r="15" fill="black"/>
+
+                    <!-- Rice bundle -->
+                    <line x1="215" y1="90" x2="215" y2="220" stroke="black" stroke-width="6"/>
+                    <line x1="230" y1="85" x2="230" y2="220" stroke="black" stroke-width="6"/>
+                    <line x1="245" y1="90" x2="245" y2="220" stroke="black" stroke-width="6"/>
+
+                    <ellipse cx="205" cy="105" rx="8" ry="5" fill="black"/>
+                    <ellipse cx="225" cy="120" rx="8" ry="5" fill="black"/>
+                    <ellipse cx="205" cy="135" rx="8" ry="5" fill="black"/>
+                    <ellipse cx="225" cy="150" rx="8" ry="5" fill="black"/>
+                    <ellipse cx="205" cy="165" rx="8" ry="5" fill="black"/>
+
+                    <ellipse cx="220" cy="95" rx="8" ry="5" fill="black"/>
+                    <ellipse cx="240" cy="110" rx="8" ry="5" fill="black"/>
+                    <ellipse cx="220" cy="125" rx="8" ry="5" fill="black"/>
+                    <ellipse cx="240" cy="140" rx="8" ry="5" fill="black"/>
+
+                    <rect x="208" y="190" width="50" height="10" fill="white" stroke="black" stroke-width="4"/>
+
                 </svg>
+
                 <div>
                     <strong>Sium</strong><br>
-                    Marka: Dhaner Shish + Daripalla + Truck
+                    Marka: ধাপাত্র (Dhapotra)
                 </div>
             </div>
             <button onclick="vote('sium')">Vote</button>
@@ -187,16 +196,16 @@
             <button onclick="vote('rahim')">Vote</button>
         </div>
 
-        <!-- Candidate: Karim -->
+        <!-- Candidate: Hakim -->
         <div class="candidate">
             <div class="candidate-info">
                 <div class="logo" style="font-size:40px;">🌳</div>
                 <div>
-                    <strong>Karim</strong><br>
+                    <strong>Hakim</strong><br>
                     Marka: Tree
                 </div>
             </div>
-            <button onclick="vote('karim')">Vote</button>
+            <button onclick="vote('hakim')">Vote</button>
         </div>
 
         <div class="message" id="message">
@@ -212,16 +221,14 @@
 </div>
 
 <footer>
-    Official demo portal • For educational and fun purposes only
+    Election Portal • Demo project
 </footer>
 
 <script>
-    const candidates = ["sium", "rahim", "karim"];
-
     function getVotes() {
         let data = localStorage.getItem("votes");
         if (!data) {
-            data = { sium: 0, rahim: 0, karim: 0 };
+            data = { sium: 5000, rahim: 200, hakim: 50 };
             localStorage.setItem("votes", JSON.stringify(data));
         } else {
             data = JSON.parse(data);
@@ -251,7 +258,7 @@
 
         let html = "";
         sorted.forEach(([name, count]) => {
-            html += `<li>${name.toUpperCase()} — ${count} votes</li>`;
+            html += `<li>${name.toUpperCase()} — ${count.toLocaleString()} votes</li>`;
         });
 
         document.getElementById("leaderboard").innerHTML = html;
