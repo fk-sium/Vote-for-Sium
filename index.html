@@ -91,6 +91,29 @@
         display: none;
     }
 
+    .warning {
+        display: none;
+        margin-top: 15px;
+        padding: 12px;
+        background: #dc2626;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        border-radius: 6px;
+    }
+
+    .shake {
+        animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-6px); }
+        50% { transform: translateX(6px); }
+        75% { transform: translateX(-6px); }
+        100% { transform: translateX(0); }
+    }
+
     .leaderboard {
         margin-top: 30px;
         background: white;
@@ -211,6 +234,11 @@
         <div class="message" id="message">
             ✔ Your vote has been successfully recorded.
         </div>
+
+        <div class="warning" id="warning">
+            ⚠ জাল ভোট দিলে খবর আছে!
+        </div>
+
     </div>
 
     <div class="leaderboard">
@@ -225,46 +253,57 @@
 </footer>
 
 <script>
-    function getVotes() {
-        let data = localStorage.getItem("votes");
-        if (!data) {
-            data = { sium: 5000, rahim: 200, hakim: 50 };
-            localStorage.setItem("votes", JSON.stringify(data));
-        } else {
-            data = JSON.parse(data);
-        }
-        return data;
-    }
-
-    function vote(name) {
-        if (localStorage.getItem("voted")) {
-            alert("You have already voted from this device.");
-            return;
-        }
-
-        let data = getVotes();
-        data[name]++;
+function getVotes() {
+    let data = localStorage.getItem("votes");
+    if (!data) {
+        data = { sium: 5000, rahim: 120, hakim: 85 };
         localStorage.setItem("votes", JSON.stringify(data));
-        localStorage.setItem("voted", "yes");
+    } else {
+        data = JSON.parse(data);
+    }
+    return data;
+}
 
-        document.getElementById("message").style.display = "block";
-        updateLeaderboard();
+function vote(name) {
+    if (localStorage.getItem("voted")) {
+        const warning = document.getElementById("warning");
+
+        warning.style.display = "block";
+        warning.classList.remove("shake");
+        void warning.offsetWidth;
+        warning.classList.add("shake");
+
+        const audio = new Audio(
+          "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+        );
+        audio.play();
+
+        return;
     }
 
-    function updateLeaderboard() {
-        let data = getVotes();
-        let sorted = Object.entries(data)
-            .sort((a, b) => b[1] - a[1]);
+    let data = getVotes();
+    data[name]++;
+    localStorage.setItem("votes", JSON.stringify(data));
+    localStorage.setItem("voted", "yes");
 
-        let html = "";
-        sorted.forEach(([name, count]) => {
-            html += `<li>${name.toUpperCase()} — ${count.toLocaleString()} votes</li>`;
-        });
-
-        document.getElementById("leaderboard").innerHTML = html;
-    }
-
+    document.getElementById("message").style.display = "block";
     updateLeaderboard();
+}
+
+function updateLeaderboard() {
+    let data = getVotes();
+    let sorted = Object.entries(data)
+        .sort((a, b) => b[1] - a[1]);
+
+    let html = "";
+    sorted.forEach(([name, count]) => {
+        html += `<li>${name.toUpperCase()} — ${count.toLocaleString()} votes</li>`;
+    });
+
+    document.getElementById("leaderboard").innerHTML = html;
+}
+
+updateLeaderboard();
 </script>
 
 </body>
