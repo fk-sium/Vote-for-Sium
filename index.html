@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Election Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #f1f3f6;
+        color: #222;
+    }
+
+    /* Header */
+    header {
+        background: #0b3d91;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 20px;
+    }
+
+    .seal {
+        font-size: 28px;
+    }
+
+    /* Main container */
+    .container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .notice {
+        background: #fff3cd;
+        border-left: 6px solid #ffc107;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+    }
+
+    /* Ballot section */
+    .ballot {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .candidate {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        background: #fafafa;
+    }
+
+    .candidate-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .logo {
+        height: 60px;
+    }
+
+    button {
+        background: #0b3d91;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        font-size: 15px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #082c66;
+    }
+
+    .message {
+        text-align: center;
+        margin-top: 20px;
+        font-weight: bold;
+        color: green;
+        display: none;
+    }
+
+    /* Leaderboard */
+    .leaderboard {
+        margin-top: 30px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .leaderboard ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .leaderboard li {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        font-size: 16px;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: #e5e7eb;
+        margin-top: 40px;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Election Commission</h1>
+    <div class="seal">🗳️</div>
+</header>
+
+<div class="container">
+
+    <div class="notice">
+        <strong>Voting Instructions:</strong><br>
+        • Select your preferred candidate.<br>
+        • You may vote only once from this device.<br>
+        • Your vote is confidential.
+    </div>
+
+    <div class="ballot">
+        <h2>Official Ballot</h2>
+
+        <!-- Candidate: Sium -->
+        <div class="candidate">
+            <div class="candidate-info">
+                <svg class="logo" viewBox="0 0 200 100">
+                    <rect x="20" y="50" width="90" height="30" fill="#1976d2"/>
+                    <rect x="110" y="60" width="40" height="20" fill="#1976d2"/>
+                    <circle cx="50" cy="85" r="8"/>
+                    <circle cx="120" cy="85" r="8"/>
+
+                    <line x1="100" y1="20" x2="100" y2="50" stroke="gold" stroke-width="4"/>
+                    <line x1="70" y1="20" x2="130" y2="20" stroke="gold" stroke-width="4"/>
+                    <circle cx="70" cy="30" r="8" fill="gold"/>
+                    <circle cx="130" cy="30" r="8" fill="gold"/>
+
+                    <line x1="160" y1="20" x2="160" y2="80" stroke="green" stroke-width="3"/>
+                    <circle cx="160" cy="30" r="4" fill="green"/>
+                    <circle cx="160" cy="40" r="4" fill="green"/>
+                    <circle cx="160" cy="50" r="4" fill="green"/>
+                    <circle cx="160" cy="60" r="4" fill="green"/>
+                </svg>
+                <div>
+                    <strong>Sium</strong><br>
+                    Marka: Dhaner Shish + Daripalla + Truck
+                </div>
+            </div>
+            <button onclick="vote('sium')">Vote</button>
+        </div>
+
+        <!-- Candidate: Rahim -->
+        <div class="candidate">
+            <div class="candidate-info">
+                <div class="logo" style="font-size:40px;">🌟</div>
+                <div>
+                    <strong>Rahim</strong><br>
+                    Marka: Star
+                </div>
+            </div>
+            <button onclick="vote('rahim')">Vote</button>
+        </div>
+
+        <!-- Candidate: Karim -->
+        <div class="candidate">
+            <div class="candidate-info">
+                <div class="logo" style="font-size:40px;">🌳</div>
+                <div>
+                    <strong>Karim</strong><br>
+                    Marka: Tree
+                </div>
+            </div>
+            <button onclick="vote('karim')">Vote</button>
+        </div>
+
+        <div class="message" id="message">
+            ✔ Your vote has been successfully recorded.
+        </div>
+    </div>
+
+    <div class="leaderboard">
+        <h2>Live Results</h2>
+        <ul id="leaderboard"></ul>
+    </div>
+
+</div>
+
+<footer>
+    Official demo portal • For educational and fun purposes only
+</footer>
+
+<script>
+    const candidates = ["sium", "rahim", "karim"];
+
+    function getVotes() {
+        let data = localStorage.getItem("votes");
+        if (!data) {
+            data = { sium: 0, rahim: 0, karim: 0 };
+            localStorage.setItem("votes", JSON.stringify(data));
+        } else {
+            data = JSON.parse(data);
+        }
+        return data;
+    }
+
+    function vote(name) {
+        if (localStorage.getItem("voted")) {
+            alert("You have already voted from this device.");
+            return;
+        }
+
+        let data = getVotes();
+        data[name]++;
+        localStorage.setItem("votes", JSON.stringify(data));
+        localStorage.setItem("voted", "yes");
+
+        document.getElementById("message").style.display = "block";
+        updateLeaderboard();
+    }
+
+    function updateLeaderboard() {
+        let data = getVotes();
+        let sorted = Object.entries(data)
+            .sort((a, b) => b[1] - a[1]);
+
+        let html = "";
+        sorted.forEach(([name, count]) => {
+            html += `<li>${name.toUpperCase()} — ${count} votes</li>`;
+        });
+
+        document.getElementById("leaderboard").innerHTML = html;
+    }
+
+    updateLeaderboard();
+</script>
+
+</body>
+</html>
